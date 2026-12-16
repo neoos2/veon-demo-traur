@@ -1,0 +1,15 @@
+---
+// Separate tel: links with a visible separator and the «Тел.:» label.
+import { phones, formatPhone } from "../data/site";
+interface Props { label?: boolean; class?: string; }
+const { label = true, class: cls } = Astro.props;
+---
+<p class:list={["phones", cls]}>
+  {label && <span class="phones__label">Тел.:</span>}
+  {phones.map((p, i) => (
+    <>
+      {i > 0 && <span class="phones__sep" aria-hidden="true">·</span>}
+      <a href={`tel:${p}`}>{formatPhone(p)}</a>
+    </>
+  ))}
+</p>

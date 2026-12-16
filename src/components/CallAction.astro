@@ -1,0 +1,30 @@
+---
+// «Зателефонувати 24/7»: a <details> sheet with three tel: numbers, Viber and Telegram. Works without JS.
+import { phones, formatPhone, viber, telegram } from "../data/site";
+interface Props { variant?: "primary" | "header" | "compact" | "bar"; rec?: string; }
+const { variant = "primary", rec } = Astro.props;
+---
+<details class:list={["call", `call--${variant}`]} data-call data-rec={rec}>
+  {variant === "compact" ? (
+    <summary class="call__compact" aria-label="Зателефонувати 24/7">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke-linejoin="round"/></svg>
+      <span aria-hidden="true">24/7</span>
+    </summary>
+  ) : (
+    <summary class="btn">Зателефонувати 24/7 <span class="btn__arrow" aria-hidden="true">→</span></summary>
+  )}
+  <span class="sheet__backdrop" data-call-close aria-hidden="true"></span>
+  <div class="sheet" role="group" aria-label="Номери телефонів">
+    <p class="sheet__title">Оберіть номер — відповідаємо цілодобово</p>
+    <ul class="sheet__list">
+      {phones.map((p, i) => (
+        <li><a href={`tel:${p}`}>{formatPhone(p)} <span>{i === 0 ? "основний" : "якщо зайнято"}</span></a></li>
+      ))}
+    </ul>
+    <p class="sheet__alt">
+      <a class="textlink" href={viber}>Viber</a>
+      <a class="textlink" href={telegram} rel="noopener">Telegram</a>
+    </p>
+    <button class="sheet__close" type="button" data-call-close>Закрити</button>
+  </div>
+</details>

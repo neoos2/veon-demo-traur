@@ -1,0 +1,54 @@
+/* Hallmark · shape: rail-instruction · genre: editorial · theme: custom · job: hire · idea: "Черговий о третій ночі: сторінка говорить як спокійний агент на лінії — тихо, по черзі, з номером завжди під рукою" · vibe: "тихо, тепло, точно, по-людськи, нічна бронза"
+ * paper: #E4E1DB · accent: #7A4F25 · display: Literata · body: Onest · hero: H1 книжковою антиквою, речення підтримки, кнопка «Зателефонувати 24/7» і номер як найкрупніша цифра, від якого починається лінія зв’язку · nav: logo + 4 anchors + UK/RU + call button; mobile bottom call bar · footer: night graphite band with phones, messengers, three addresses · imagery: client photos · signature: bronze line of contact from the hero number through steps to the offices
+ * axes: light/roman-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, the signature line and the number carry the page instead of imagery */
+/* Hallmark · waive 59 · hero and first-steps share one bronze rail that runs unbroken from the number into the steps · the 3px seam is the signature line of contact, a gap would cut it */
+/* Hallmark · waive 77 · steps and offices sit on the rail with a 62ch reading column set by concept.md grid (rail 2, content 7, air 3) · the narrow column is the calm instruction voice of the idea */
+:root {
+  /* palette — design/concept.md §8 */
+  --color-bg: #E4E1DB;
+  --color-surface: #F4F2EE;
+  --color-text: #1C1D20;
+  --color-muted: #55565A;
+  --color-primary: #7A4F25;
+  --color-primary-hover: #66411D;
+  --color-brand: #B68250;
+  --color-night: #1F2329;
+  --color-on-night: #ECE9E3;
+  --color-on-night-muted: #ABA8A2;
+  --color-on-primary: #FBF8F3;
+  --color-shadow: rgba(28, 29, 32, .35);
+  --color-scrim: rgba(28, 29, 32, .45);
+  --color-border: rgba(28, 29, 32, .16);
+  --color-border-night: rgba(236, 233, 227, .16);
+  --color-accent: var(--color-primary);
+
+  /* type */
+  --font-display: "Literata", Georgia, "Times New Roman", serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.375rem, 1.6rem + 3.2vw, 4rem);
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
+  --fs-h3: clamp(1.375rem, 1.25rem + .5vw, 1.625rem);
+  --fs-number: clamp(1.875rem, 1.35rem + 2.2vw, 2.75rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);
+  --fs-body: 1.125rem;
+  --fs-ui: 1rem;
+  --fs-small: .875rem;
+
+  /* space — 8 grid */
+  --s-1: .5rem; --s-2: 1rem; --s-3: 1.5rem; --s-4: 2.5rem; --s-5: 4rem; --s-6: 6.5rem; --s-7: 10rem;
+  --space: clamp(1.25rem, 1rem + 1vw, 1.5rem);
+  --container: 1200px;
+  --gutter: 1.5rem;
+  --measure: 62ch;
+  --radius: 2px;
+  --tap: 3.5rem;
+  --header-h: 4.5rem;
+  --bar-h: 4.75rem;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+}
+@media (min-width: 64em) { :root { --header-h: 5rem; } }

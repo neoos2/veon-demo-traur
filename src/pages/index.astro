@@ -1,0 +1,261 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CallAction from "../components/CallAction.astro";
+import Phones from "../components/Phones.astro";
+import FutureLink from "../components/FutureLink.astro";
+import {
+  phones, formatPhone, viber, telegram, whatsapp, email,
+  offices, districts, towns, burial, cremation, services, goods,
+} from "../data/site";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const title = "Ритуальні послуги в Києві 24/7 — похорон і кремація від 9 000 грн | ТРАУР";
+const description = "Організація похорону і кремації в Києві та області цілодобово. Пакети Економ, Стандарт, VIP. Безкоштовна консультація і виїзд агента. Три офіси.";
+
+const steps = [
+  { t: "Зателефонуйте нам", p: "Цілодобово відповідає черговий агент. Розкажіть, що сталося і де ви зараз, — далі він підкаже кожен крок." },
+  { t: "Агент приїде і проконсультує", p: "Консультація і виїзд ритуального агента додому — безкоштовні. Агент пояснить порядок дій і допоможе обрати пакет." },
+  { t: "Документи й перевезення в морг", p: "Агент оформлює документи; ми організовуємо перевезення в морг і послуги моргу." },
+  { t: "Пакет, труна, місце", p: "Ви обираєте пакет — Економ, Стандарт або VIP, — труну, вінки й хрест. Ми готуємо місце поховання." },
+  { t: "Прощання, поховання або кремація", p: "Ритуальний зал для прощання, відспівування, музичний супровід, автокатафалк і бригада. За бажанням — поминальний обід." },
+];
+
+const sizes = "(min-width: 64em) 190px, (min-width: 48em) 30vw, 45vw";
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "ТРАУР",
+  description: "Ритуальне бюро у Києві та області: організація похорону і кремації цілодобово",
+  telephone: phones[0],
+  email,
+  department: offices.map((o) => ({
+    "@type": "LocalBusiness",
+    name: `ТРАУР — ${o.title}`,
+    address: { "@type": "PostalAddress", streetAddress: o.title, addressLocality: "Київ", addressCountry: "UA" },
+    telephone: [...phones],
+    openingHours: "Mo-Su 00:00-23:59",
+  })),
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" data-rec="SE-R002,SE-R003" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+
+  <Section id="hero" rec="R-001,W-R001" class="section hero rail-section">
+    <div class="container grid">
+      <h1 class="hero__h1" data-rec="R-005,SE-R001,W-R005">Ритуальні послуги у Києві та області — цілодобово, крок за кроком</h1>
+      <p class="hero__lead">Зателефонуйте в будь-який час: черговий агент пояснить, що робити зараз, і за потреби приїде додому. Консультація безкоштовна.</p>
+      <div class="hero__tail">
+        <span class="hero__node" aria-hidden="true"></span>
+        <div data-rec="R-003,GA-R005,SE-R004,W-R003" data-hero-act>
+          <div class="hero__act">
+            <CallAction variant="primary" />
+            <div class="hero__number">
+              <a href={`tel:${phones[0]}`}>{formatPhone(phones[0])}</a>
+              <span class="hero__hint">цілодобово, без вихідних</span>
+            </div>
+          </div>
+          <p class="hero__alt">
+            <span>Говорити важко — напишіть:</span>
+            <a class="textlink" href={viber}>Viber</a>
+            <a class="textlink" href={telegram} rel="noopener">Telegram</a>
+          </p>
+        </div>
+        <p class="hero__next">Якщо це сталося щойно — <a href="#first-steps">ось що робити далі ↓</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="first-steps" rec="SE-R005" class="section first-steps rail-section">
+    <div class="container grid rail" data-line>
+      <div class="section__head">
+        <h2>Якщо це сталося щойно</h2>
+        <p class="section__intro">П’ять кроків від першої розмови до прощання. Більшість із них агент бере на себе.</p>
+      </div>
+      <ol class="steps" data-reveal>
+        {steps.map((s, i) => (
+          <li class="step" data-n={String(i + 1)} style={`--i:${i}`}>
+            <h3>{s.t}</h3>
+            <p>{s.p}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="quiet-action">Почати з першого кроку: <a class="textlink" href={`tel:${phones[0]}`}>зателефонувати 24/7 — <span>{formatPhone(phones[0])}</span></a></p>
+    </div>
+  </Section>
+
+  <Section id="packages" rec="R-002,GA-R006,W-R002" class="section packages">
+    <div class="container grid">
+      <div class="section__head">
+        <h2>Пакети і ціни</h2>
+        <p class="section__intro">Ціни «від» і повний склад кожного пакета. Безкоштовна консультація агента — до будь-якого рішення.</p>
+      </div>
+      <div class="pack-wrap" data-tabs>
+        <div class="tabs" role="group" aria-label="Тип пакета">
+          <button type="button" data-tab="burial" aria-pressed="true" aria-controls="panel-burial">Поховання</button>
+          <button type="button" data-tab="cremation" aria-pressed="false" aria-controls="panel-cremation">Кремація</button>
+        </div>
+        <div class="panels">
+          <div class="panel" id="panel-burial" data-panel="burial">
+            <p class="panel__caption">Поховання</p>
+            {burial.map((p) => (
+              <article class="pack">
+                <div class="pack__head">
+                  <h3>{p.name}</h3>
+                  <p class="pack__price"><span>від</span> {p.price} <span>грн</span></p>
+                </div>
+                <ul class="pack__items">{p.items?.map((it) => <li>{it}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <div class="panel" id="panel-cremation" data-panel="cremation">
+            <p class="panel__caption">Кремація</p>
+            {cremation.map((p) => (
+              <article class="pack">
+                <div class="pack__head">
+                  <h3>{p.name}</h3>
+                  <p class="pack__price"><span>від</span> {p.price} <span>грн</span></p>
+                </div>
+                <p class="pack__note">Склад пакета кремації уточнює агент під час безкоштовної консультації.</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <p class="packages__note">Ціна вказана «від»: склад і вартість залежать від обраних товарів і послуг — агент пояснить їх до початку робіт.</p>
+        <p class="quiet-action">Уточнити склад пакета: <a class="textlink" href={`tel:${phones[0]}`}>зателефонувати 24/7</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="services" class="section services">
+    <div class="container grid">
+      <div class="section__head">
+        <h2>Усі послуги</h2>
+        <p class="section__intro">Похорон під ключ — від документів до поминального обіду.</p>
+      </div>
+      <div class="index-wrap">
+        <ul class="index">
+          {services.map((s) => (
+            <li>
+              <FutureLink note="Розділ у розробці">
+                <span class="index__title">{s.title}</span>
+                <span class="index__sub">{s.items}</span>
+                <span class="index__arrow" aria-hidden="true"></span>
+              </FutureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="goods" class="section goods">
+    <div class="container grid">
+      <div class="section__head">
+        <h2>Ритуальні товари</h2>
+        <p class="section__intro">Усе необхідне для прощання — з нашого асортименту. Агент допоможе обрати разом із пакетом.</p>
+      </div>
+      <div class="goods-wrap">
+        <ul class="goods-list">
+          {goods.map((g) => (
+            <li>
+              <figure>
+                <img
+                  src={`${base}img/goods-${g.slug}-560.webp`}
+                  srcset={[360, 560, g.w].filter((x, i, a) => x <= g.w && a.indexOf(x) === i).map((x) => `${base}img/goods-${g.slug}-${x}.webp ${x}w`).join(", ")}
+                  sizes={sizes}
+                  width="560" height="700" loading="lazy" decoding="async" alt={g.alt}
+                />
+                <figcaption><b>{g.title}</b>{g.sub && <span>{g.sub}</span>}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <div class="goods__more">
+          <FutureLink note="Розділ у розробці" class="goods__cat">Каталог товарів</FutureLink>
+          <p>А також труни (бюджетні, стандартні, ексклюзивні), ікебана на труну, одяг для померлого, похоронні атрибути.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="about" rec="R-004,SE-R006,W-R004" class="section about">
+    <div class="container grid">
+      <h2 class="visually-hidden">Про бюро</h2>
+      <p class="about__big" data-reveal>Понад <em>20 років</em> організовуємо похорони в Києві та області.</p>
+      <ul class="about__facts">
+        <li>
+          <h3>Власний автопарк</h3>
+          <p>Автокатафалки і ритуальний транспорт, перевезення вантаж 200, супровід 103.</p>
+        </li>
+        <li>
+          <h3>Працюємо офіційно</h3>
+          <p>Документи для поховання і кремації оформлює наш ритуальний агент.</p>
+        </li>
+        <li>
+          <h3>Без прихованих платежів</h3>
+          <p>Ціни пакетів відкриті, склад — повністю на цій сторінці.</p>
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="offices" class="section offices">
+    <div class="container grid">
+      <div class="section__head">
+        <h2>Адреси і райони</h2>
+        <p class="section__intro">Три офіси в Києві. Приїжджаємо в будь-який район міста й області.</p>
+      </div>
+      <ul class="office-list" data-reveal>
+        {offices.map((o, i) => (
+          <li class="office" style={`--i:${i}`}>
+            <span class="office__note">{o.note}</span>
+            <h3>{o.title}</h3>
+            <a class="office__map textlink" href={o.map} rel="noopener">Відкрити на мапі<span class="visually-hidden">: {o.full}</span></a>
+          </li>
+        ))}
+      </ul>
+      <Phones class="office-phones" />
+      <div class="areas">
+        <div>
+          <h3>Райони Києва</h3>
+          <ul>{districts.map((d) => <li>{d}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Київська область</h3>
+          <ul>{towns.map((t) => <li>{t}</li>)}</ul>
+          <p class="areas__all">Працюємо також по всій Україні.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="S-R007" class="section contacts night">
+    <div class="container grid">
+      <div class="night__body">
+        <div>
+          <h2>Ми на зв’язку цілодобово</h2>
+          <p class="night__lead">Якщо один номер зайнятий — наберіть інший.</p>
+          <ul class="night-phones">
+            {phones.map((p) => <li><a href={`tel:${p}`}>{formatPhone(p)}</a></li>)}
+          </ul>
+        </div>
+        <ul class="night-ch">
+          <li><a href={viber}>Viber</a></li>
+          <li><a href={telegram} rel="noopener">Telegram</a></li>
+          <li><a href={whatsapp} rel="noopener">WhatsApp</a></li>
+          <li><a href={`mailto:${email}`}>{email}</a></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <div class="callbar" data-rec="R-003,GA-R005" data-callbar>
+    <CallAction variant="bar" />
+  </div>
+
+  <Footer slot="footer" />
+</Base>
