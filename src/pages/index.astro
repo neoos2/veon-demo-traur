@@ -164,7 +164,7 @@ const ld = {
             <li>
               <figure>
                 <img
-                  src={`${base}img/goods-${g.slug}-560.webp`}
+                  src={`${base}img/goods-${g.slug}-${Math.min(560, g.w)}.webp`}
                   srcset={[360, 560, g.w].filter((x, i, a) => x <= g.w && a.indexOf(x) === i).map((x) => `${base}img/goods-${g.slug}-${x}.webp ${x}w`).join(", ")}
                   sizes={sizes}
                   width="560" height="700" loading="lazy" decoding="async" alt={g.alt}
